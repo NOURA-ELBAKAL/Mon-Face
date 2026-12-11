@@ -1,0 +1,19 @@
+{% extends "monface_app/base.html" %}
+{% block title %}Accueil - MonFace{% endblock %}
+{% block content %}
+<div style="background: white; padding: 24px; border-radius: 8px;">
+  <h1>Bienvenue, {{ nom_utilisateur }} !</h1>
+  <p>Statut du compte : <strong>{{ statut }}</strong></p>
+  <hr>
+  <h3>Fil d'actualité récents :</h3>
+  <ul style="list-style-type: none; padding: 0;">
+  {% for pub in publications %}
+  <li style="background: #f7f8fa; padding: 12px; border-radius: 6px; margin-bottom: 10px;">
+  <strong style="color: #1877f2;">{{ pub.auteur }}</strong> : {{ pub.contenu }}
+  </li>
+  {% empty %}
+  <li>Aucune publication disponible.</li>
+  {% endfor %}
+  </ul>
+</div>
+{% endblock %}
